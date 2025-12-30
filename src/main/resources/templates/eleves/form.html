@@ -72,6 +72,27 @@
             font-weight: 600;
             color: #374151;
         }
+        .alert {
+            border-radius: 15px;
+            border: none;
+            margin-bottom: 20px;
+        }
+        .alert-danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+        }
+        .cours-item {
+            transition: all 0.3s ease;
+        }
+        .cours-item.hidden {
+            display: none;
+        }
+        .no-cours-message {
+            padding: 20px;
+            text-align: center;
+            color: #6b7280;
+            font-style: italic;
+        }
     </style>
 </head>
 <body>
@@ -103,8 +124,15 @@
                 </h1>
             </div>
 
-            <form th:action="@{/eleves/save}" th:object="${eleve}" method="post">
-                <input type="hidden" th:field="*{id}"/>
+            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle"></i> <span th:text="${error}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+
+            <form th:action="@{/eleves/save}" 
+                  th:object="${eleve}" 
+                  method="post">
+                <input type="hidden" name="id" th:if="${eleve.id != null}" th:value="${eleve.id}"/>
                 
                 <div class="row">
                     <div class="col-md-6 mb-3">
@@ -119,31 +147,36 @@
 
                 <div class="mb-3">
                     <label class="form-label">Filière *</label>
-                    <select class="form-select" th:field="*{filiere}" required>
+                    <select class="form-select" th:field="*{filiere.id}" id="filiereId" required>
                         <option value="">Sélectionner une filière</option>
                         <option th:each="filiere : ${filieres}" 
                                 th:value="${filiere.id}" 
-                                th:text="${filiere.code + ' - ' + filiere.nom}"></option>
+                                th:text="${filiere.code + ' - ' + filiere.nom}">
+                        </option>
                     </select>
                 </div>
 
                 <div class="mb-3">
                     <label class="form-label">Cours</label>
-                    <div class="border rounded p-3" style="max-height: 200px; overflow-y: auto;">
-                        <div th:each="cours : ${cours}" class="form-check">
-                            <input class="form-check-input" 
-                                   type="checkbox" 
-                                   th:id="${'cours_' + cours.id}"
-                                   th:value="${cours.id}"
-                                   th:name="coursIds"
-                                   th:checked="${eleve.cours != null && eleve.cours.?[id == cours.id].size() > 0}">
-                            <label class="form-check-label" th:for="${'cours_' + cours.id}">
-                                <span th:text="${cours.code + ' - ' + cours.intitule}"></span>
-                                <small class="text-muted" th:if="${cours.filiere != null}">
-                                    (<span th:text="${cours.filiere.nom}"></span>)
-                                </small>
-                            </label>
-                        </div>
+                    <div class="alert alert-info" role="alert" id="coursInfo" style="display: none;">
+                        <i class="bi bi-info-circle"></i> 
+                        <span id="coursInfoText">Sélectionnez d'abord une filière pour voir les cours disponibles.</span>
+                    </div>
+                    <select class="form-select" 
+                            name="coursIds" 
+                            id="coursSelect" 
+                            multiple 
+                            size="8"
+                            style="max-height: 200px;">
+                        <option th:each="coursItem : ${cours}" 
+                                th:value="${coursItem.id}" 
+                                th:text="${coursItem.code + ' - ' + coursItem.intitule}"
+                                th:data-filiere-id="${coursItem?.filiere?.id}">
+                        </option>
+                    </select>
+                    <small class="form-text text-muted">Maintenez Ctrl (ou Cmd sur Mac) pour sélectionner plusieurs cours.</small>
+                    <div class="no-cours-message mt-2" id="noCoursMessage" style="display: none;">
+                        <i class="bi bi-exclamation-circle"></i> Aucun cours disponible pour cette filière.
                     </div>
                 </div>
 
@@ -160,6 +193,106 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const filiereSelect = document.getElementById('filiereId');
+            const coursSelect = document.getElementById('coursSelect');
+            const coursInfo = document.getElementById('coursInfo');
+            const coursInfoText = document.getElementById('coursInfoText');
+            const noCoursMessage = document.getElementById('noCoursMessage');
+            const coursOptions = coursSelect.querySelectorAll('option');
+            
+            // Fonction pour filtrer les cours selon la filière sélectionnée
+            function filterCours() {
+                const selectedFiliereId = filiereSelect.value;
+                let visibleCount = 0;
+                let hasSelectedCours = false;
+                
+                coursOptions.forEach(function(option) {
+                    const coursFiliereId = option.getAttribute('data-filiere-id');
+                    const isSelected = option.selected;
+                    
+                    if (!selectedFiliereId || selectedFiliereId === '') {
+                        // Aucune filière sélectionnée : masquer tous les cours
+                        option.style.display = 'none';
+                        coursInfo.style.display = 'block';
+                        coursInfoText.textContent = 'Sélectionnez d\'abord une filière pour voir les cours disponibles.';
+                    } else if (coursFiliereId === selectedFiliereId) {
+                        // Le cours appartient à la filière sélectionnée : l'afficher
+                        option.style.display = 'block';
+                        visibleCount++;
+                        if (isSelected) hasSelectedCours = true;
+                        coursInfo.style.display = 'none';
+                    } else {
+                        // Le cours n'appartient pas à la filière : le masquer
+                        // MAIS garder visible si déjà sélectionné (pour l'édition)
+                        if (isSelected) {
+                            option.style.display = 'block';
+                            visibleCount++;
+                            hasSelectedCours = true;
+                        } else {
+                            option.style.display = 'none';
+                        }
+                        coursInfo.style.display = 'none';
+                    }
+                });
+                
+                // Afficher le message si aucun cours n'est disponible
+                if (selectedFiliereId && selectedFiliereId !== '' && visibleCount === 0) {
+                    noCoursMessage.style.display = 'block';
+                    coursSelect.style.display = 'none';
+                } else {
+                    noCoursMessage.style.display = 'none';
+                    coursSelect.style.display = 'block';
+                }
+                
+                // Afficher un message informatif si des cours d'autres filières sont sélectionnés
+                if (hasSelectedCours && selectedFiliereId && selectedFiliereId !== '') {
+                    const selectedFromOtherFiliere = Array.from(coursOptions).some(option => {
+                        const coursFiliereId = option.getAttribute('data-filiere-id');
+                        return option.selected && coursFiliereId !== selectedFiliereId;
+                    });
+                    
+                    if (selectedFromOtherFiliere) {
+                        coursInfo.style.display = 'block';
+                        coursInfo.className = 'alert alert-warning';
+                        coursInfoText.innerHTML = '<i class="bi bi-exclamation-triangle"></i> Certains cours sélectionnés appartiennent à une autre filière. Ils seront désélectionnés si vous changez de filière.';
+                    }
+                }
+            }
+            
+            // Écouter les changements de filière
+            filiereSelect.addEventListener('change', function() {
+                const selectedFiliereId = this.value;
+                
+                // Désélectionner les cours qui n'appartiennent pas à la nouvelle filière
+                if (selectedFiliereId && selectedFiliereId !== '') {
+                    coursOptions.forEach(function(option) {
+                        const coursFiliereId = option.getAttribute('data-filiere-id');
+                        if (coursFiliereId !== selectedFiliereId && option.selected) {
+                            option.selected = false;
+                        }
+                    });
+                }
+                
+                filterCours();
+            });
+            
+            // Pré-sélectionner les cours de l'élève au chargement
+            const eleveCoursIds = /*[[${eleve?.cours != null ? eleve.cours.![id] : '[]'}]]*/ [];
+            if (eleveCoursIds && eleveCoursIds.length > 0) {
+                coursOptions.forEach(function(option) {
+                    const coursId = parseInt(option.value);
+                    if (eleveCoursIds.includes(coursId)) {
+                        option.selected = true;
+                    }
+                });
+            }
+            
+            // Filtrer au chargement de la page si une filière est déjà sélectionnée
+            filterCours();
+        });
+    </script>
 </body>
 </html>
 

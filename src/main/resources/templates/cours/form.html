@@ -72,6 +72,15 @@
             font-weight: 600;
             color: #374151;
         }
+        .alert {
+            border-radius: 15px;
+            border: none;
+            margin-bottom: 20px;
+        }
+        .alert-danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+        }
     </style>
 </head>
 <body>
@@ -101,6 +110,11 @@
                     <i class="bi bi-journal-plus"></i> 
                     <span th:text="${cours.id != null ? 'Modifier un Cours' : 'Ajouter un Cours'}"></span>
                 </h1>
+            </div>
+
+            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle"></i> <span th:text="${error}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
 
             <form th:action="@{/cours/save}" th:object="${cours}" method="post">

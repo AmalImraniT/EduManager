@@ -8,6 +8,7 @@ import lombok.Data;
 
 import java.util.List;
 @Data
+
 @Entity
 public class Filiere {
     @Id
