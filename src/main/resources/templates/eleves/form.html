@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${eleve.id != null ? 'Modifier' : 'Ajouter'} + ' un Élève - Gestion Scolaire'">Ajouter un Élève</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #4f46e5 !important;
+        }
+        .nav-link {
+            font-weight: 500;
+            color: #4b5563 !important;
+            transition: all 0.3s ease;
+            margin: 0 5px;
+        }
+        .nav-link:hover {
+            color: #4f46e5 !important;
+        }
+        .main-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin: 30px auto;
+            padding: 30px;
+        }
+        .page-header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        .btn-secondary {
+            background: #6b7280;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 2px solid #e5e7eb;
+            padding: 12px;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.25);
+        }
+        .form-label {
+            font-weight: 600;
+            color: #374151;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" th:href="@{/}">
+                <i class="bi bi-mortarboard-fill"></i> Gestion Scolaire
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/}"><i class="bi bi-house-door"></i> Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/eleves}"><i class="bi bi-people"></i> Élèves</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/filieres}"><i class="bi bi-book"></i> Filières</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/cours}"><i class="bi bi-journal-text"></i> Cours</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="main-container">
+            <div class="page-header">
+                <h1 class="mb-0">
+                    <i class="bi bi-person-plus"></i> 
+                    <span th:text="${eleve.id != null ? 'Modifier un Élève' : 'Ajouter un Élève'}"></span>
+                </h1>
+            </div>
+
+            <form th:action="@{/eleves/save}" th:object="${eleve}" method="post">
+                <input type="hidden" th:field="*{id}"/>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Nom *</label>
+                        <input type="text" class="form-control" th:field="*{nom}" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Prénom *</label>
+                        <input type="text" class="form-control" th:field="*{prenom}" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Filière *</label>
+                    <select class="form-select" th:field="*{filiere}" required>
+                        <option value="">Sélectionner une filière</option>
+                        <option th:each="filiere : ${filieres}" 
+                                th:value="${filiere.id}" 
+                                th:text="${filiere.code + ' - ' + filiere.nom}"></option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Cours</label>
+                    <div class="border rounded p-3" style="max-height: 200px; overflow-y: auto;">
+                        <div th:each="cours : ${cours}" class="form-check">
+                            <input class="form-check-input" 
+                                   type="checkbox" 
+                                   th:id="${'cours_' + cours.id}"
+                                   th:value="${cours.id}"
+                                   th:name="coursIds"
+                                   th:checked="${eleve.cours != null && eleve.cours.?[id == cours.id].size() > 0}">
+                            <label class="form-check-label" th:for="${'cours_' + cours.id}">
+                                <span th:text="${cours.code + ' - ' + cours.intitule}"></span>
+                                <small class="text-muted" th:if="${cours.filiere != null}">
+                                    (<span th:text="${cours.filiere.nom}"></span>)
+                                </small>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a th:href="@{/eleves}" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Retour
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-circle"></i> Enregistrer
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
