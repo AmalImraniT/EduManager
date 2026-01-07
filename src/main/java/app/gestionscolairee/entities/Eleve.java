@@ -1,16 +1,16 @@
 package app.gestionscolairee.entities;
 
 import jakarta.persistence.*;
-import lombok.Data;
-
 import java.util.ArrayList;
 import java.util.List;
-@Data
+
 @Entity
 public class Eleve {
+
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String nom;
     private String prenom;
 
@@ -28,4 +28,53 @@ public class Eleve {
 
     @OneToOne(mappedBy = "eleve", cascade = CascadeType.ALL)
     private DossierAdministratif dossier;
+
+    
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getNom() {
+        return nom;
+    }
+
+    public void setNom(String nom) {
+        this.nom = nom;
+    }
+
+    public String getPrenom() {
+        return prenom;
+    }
+
+    public void setPrenom(String prenom) {
+        this.prenom = prenom;
+    }
+
+    public Filiere getFiliere() {
+        return filiere;
+    }
+
+    public void setFiliere(Filiere filiere) {
+        this.filiere = filiere;
+    }
+
+    public List<Cours> getCours() {
+        return cours;
+    }
+
+    public void setCours(List<Cours> cours) {
+        this.cours = cours;
+    }
+
+    public DossierAdministratif getDossier() {
+        return dossier;
+    }
+
+    public void setDossier(DossierAdministratif dossier) {
+        this.dossier = dossier;
+    }
 }

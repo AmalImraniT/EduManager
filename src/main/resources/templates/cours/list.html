@@ -8,203 +8,143 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
     <style>
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
+        
         .navbar {
             background: rgba(255, 255, 255, 0.95) !important;
             backdrop-filter: blur(10px);
-            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
         }
-        .navbar-brand {
-            font-weight: 700;
-            font-size: 1.5rem;
-            color: #4f46e5 !important;
-        }
-        .nav-link {
-            font-weight: 500;
-            color: #4b5563 !important;
-            transition: all 0.3s ease;
-            margin: 0 5px;
-        }
-        .nav-link:hover {
-            color: #4f46e5 !important;
-        }
+        
+        .navbar-brand { font-weight: 800; font-size: 1.4rem; color: #5e35b1 !important; }
+        .nav-link { font-weight: 600; color: #555 !important; margin: 0 10px; }
+        .nav-link:hover { color: #5e35b1 !important; }
+        
         .main-container {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
             margin: 30px auto;
-            padding: 30px;
+            padding: 35px;
+            max-width: 1400px;
         }
+        
         .page-header {
-            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            background: linear-gradient(135deg, #5e35b1 0%, #7c4dff 100%);
             color: white;
-            padding: 25px;
-            border-radius: 15px;
+            padding: 25px 30px;
+            border-radius: 20px;
             margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
-        .btn-primary {
-            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-            border: none;
-            padding: 10px 25px;
-            border-radius: 10px;
+        
+        .page-header h1 { font-weight: 700; font-size: 1.6rem; margin: 0; }
+        .page-header p { opacity: 0.9; margin: 5px 0 0 0; }
+        
+        .btn-add {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 12px;
             font-weight: 600;
         }
-        .btn-success {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            border: none;
-            padding: 8px 15px;
-            border-radius: 8px;
-        }
-        .btn-danger {
-            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-            border: none;
-            padding: 8px 15px;
-            border-radius: 8px;
-        }
-        .btn-warning {
-            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-            border: none;
-            padding: 8px 15px;
-            border-radius: 8px;
-        }
-        .table {
-            border-radius: 10px;
+        
+        .btn-add:hover { background: white; color: #5e35b1; }
+        
+        .table-container {
+            background: white;
+            border-radius: 20px;
             overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
         }
+        
+        .table { margin: 0; }
+        
         .table thead {
-            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            background: linear-gradient(135deg, #5e35b1 0%, #7c4dff 100%);
+        }
+        
+        .table thead th {
             color: white;
-        }
-        .table tbody tr:hover {
-            background-color: #f8f9fa;
-        }
-        .alert {
-            border-radius: 15px;
+            font-weight: 600;
+            padding: 18px 20px;
             border: none;
-            margin-bottom: 20px;
         }
-        .alert-success {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            color: white;
+        
+        .table tbody td {
+            padding: 15px 20px;
+            vertical-align: middle;
+            border-bottom: 1px solid #f0f0f0;
         }
-        .alert-danger {
-            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-            color: white;
+        
+        .table tbody tr:hover { background-color: #f8f9ff; }
+        
+        .badge-code {
+            background: linear-gradient(135deg, #5e35b1 0%, #7c4dff 100%);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: 600;
         }
-        .filter-section {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 15px;
-            margin-bottom: 20px;
+        
+        .badge-filiere {
+            background: linear-gradient(135deg, #00c853 0%, #69f0ae 100%);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: 500;
         }
-        .form-select {
+        
+        .btn-action {
+            padding: 8px 16px;
             border-radius: 10px;
-            border: 2px solid #e5e7eb;
-            padding: 10px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border: none;
+            margin-right: 5px;
         }
-        .form-select:focus {
-            border-color: #4f46e5;
-            box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.25);
-        }
-        .pagination .page-link {
-            color: #4f46e5;
-            border-radius: 8px;
-            margin: 0 3px;
-            border: 2px solid #e5e7eb;
-        }
-        .pagination .page-item.active .page-link {
-            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-            border-color: #4f46e5;
-            color: white;
-        }
-        .pagination .page-item.disabled .page-link {
-            color: #9ca3af;
-            background-color: #f3f4f6;
-        }
+        
+        .btn-edit { background: linear-gradient(135deg, #ff9800 0%, #ffb74d 100%); color: white; }
+        .btn-delete { background: linear-gradient(135deg, #e53935 0%, #ef5350 100%); color: white; }
+        
+        .btn-action:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); color: white; }
     </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-light">
-        <div class="container-fluid">
-            <a class="navbar-brand" th:href="@{/}">
-                <i class="bi bi-mortarboard-fill"></i> Gestion Scolaire
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" th:href="@{/}"><i class="bi bi-house-door"></i> Accueil</a></li>
-                    <li class="nav-item"><a class="nav-link" th:href="@{/eleves}"><i class="bi bi-people"></i> Élèves</a></li>
-                    <li class="nav-item"><a class="nav-link" th:href="@{/filieres}"><i class="bi bi-book"></i> Filières</a></li>
-                    <li class="nav-item"><a class="nav-link" th:href="@{/cours}"><i class="bi bi-journal-text"></i> Cours</a></li>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/}"><i class="bi bi-mortarboard-fill me-2"></i>Gestion Scolaire</a>
+            <div class="collapse navbar-collapse justify-content-end">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/}"><i class="bi bi-house-door me-1"></i>Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/eleves}"><i class="bi bi-people me-1"></i>Élèves</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/filieres}"><i class="bi bi-book me-1"></i>Filières</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/cours}"><i class="bi bi-journal-text me-1"></i>Cours</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <div class="container-fluid">
+    <div class="container">
         <div class="main-container">
-            <div class="page-header d-flex justify-content-between align-items-center">
+            <div class="page-header">
                 <div>
-                    <h1 class="mb-0"><i class="bi bi-journal-text"></i> Liste des Cours</h1>
-                    <p class="mb-0 mt-2">Gérez tous les cours disponibles</p>
+                    <h1><i class="bi bi-journal-bookmark-fill me-2"></i>Liste des Cours</h1>
+                    <p>Gérez tous les cours disponibles</p>
                 </div>
-                <a th:href="@{/cours/add}" class="btn btn-light">
-                    <i class="bi bi-plus-circle"></i> Ajouter un cours
+                <a th:href="@{/cours/add}" class="btn btn-add">
+                    <i class="bi bi-plus-circle me-2"></i>Ajouter un cours
                 </a>
             </div>
 
-            <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
-                <i class="bi bi-check-circle"></i> <span th:text="${success}"></span>
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
-
-            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
-                <i class="bi bi-exclamation-triangle"></i> <span th:text="${error}"></span>
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
-
-            <div class="filter-section">
-                <form method="get" th:action="@{/cours}" class="row g-3 align-items-end" id="filterForm">
-                    <input type="hidden" name="page" value="0" id="pageInput"/>
-                    <input type="hidden" name="size" th:value="${pageSize}"/>
-                    <div class="col-md-8">
-                        <label for="filiereId" class="form-label fw-bold">
-                            <i class="bi bi-funnel"></i> Filtrer par Filière
-                        </label>
-                        <select class="form-select" id="filiereId" name="filiereId" onchange="document.getElementById('pageInput').value=0; this.form.submit();">
-                            <option value="0">Toutes les filières</option>
-                            <option th:each="filiere : ${filieres}" 
-                                    th:value="${filiere.id}" 
-                                    th:text="${filiere.code + ' - ' + filiere.nom}"
-                                    th:selected="${selectedFiliereId != null && selectedFiliereId == filiere.id}">
-                            </option>
-                        </select>
-                    </div>
-                    <div class="col-md-4">
-                        <a th:href="@{/cours}" class="btn btn-secondary w-100">
-                            <i class="bi bi-arrow-counterclockwise"></i> Réinitialiser
-                        </a>
-                    </div>
-                </form>
-                <div th:if="${selectedFiliereId != null && selectedFiliereId != 0}" class="mt-3">
-                    <span class="badge bg-info">
-                        <i class="bi bi-info-circle"></i> 
-                        Filtre actif : 
-                        <span th:each="filiere : ${filieres}" 
-                              th:if="${filiere.id == selectedFiliereId}"
-                              th:text="${filiere.nom}"></span>
-                        (<span th:text="${totalItems}"></span> cours)
-                    </span>
-                </div>
-            </div>
-
-            <div class="table-responsive">
-                <table class="table table-hover">
+            <div class="table-container">
+                <table class="table">
                     <thead>
                         <tr>
                             <th>ID</th>
@@ -215,80 +155,31 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr th:each="cours : ${cours}">
-                            <td th:text="${cours.id}"></td>
+                        <tr th:each="c : ${cours}">
+                            <td th:text="${c.id}"></td>
+                            <td><span class="badge badge-code" th:text="${c.code}"></span></td>
+                            <td th:text="${c.intitule}"></td>
                             <td>
-                                <span class="badge bg-primary" th:text="${cours.code}"></span>
-                            </td>
-                            <td th:text="${cours.intitule}"></td>
-                            <td>
-                                <span th:if="${cours.filiere != null}" 
-                                      class="badge bg-success" 
-                                      th:text="${cours.filiere.nom}"></span>
-                                <span th:if="${cours.filiere == null}" 
-                                      class="badge bg-secondary">Aucune</span>
+                                <span th:if="${c.filiere != null}" class="badge badge-filiere" th:text="${c.filiere.nom}"></span>
+                                <span th:if="${c.filiere == null}" class="text-muted">-</span>
                             </td>
                             <td>
-                                <a th:href="@{/cours/edit/{id}(id=${cours.id})}" 
-                                   class="btn btn-sm btn-warning">
-                                    <i class="bi bi-pencil"></i> Modifier
+                                <a th:href="@{/cours/edit/{id}(id=${c.id})}" class="btn btn-action btn-edit">
+                                    <i class="bi bi-pencil me-1"></i>Modifier
                                 </a>
-                                <a th:href="@{/cours/delete/{id}(id=${cours.id})}" 
-                                   class="btn btn-sm btn-danger"
-                                   onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce cours ?')">
-                                    <i class="bi bi-trash"></i> Supprimer
+                                <a th:href="@{/cours/delete/{id}(id=${c.id})}" class="btn btn-action btn-delete"
+                                   onclick="return confirm('Confirmer la suppression ?')">
+                                    <i class="bi bi-trash me-1"></i>Supprimer
                                 </a>
-                            </td>
-                        </tr>
-                        <tr th:if="${#lists.isEmpty(cours)}">
-                            <td colspan="5" class="text-center text-muted">
-                                <i class="bi bi-inbox" style="font-size: 3rem;"></i>
-                                <p class="mt-2">Aucun cours enregistré</p>
                             </td>
                         </tr>
                     </tbody>
                 </table>
-            </div>
-
-            <!-- Pagination -->
-            <div th:if="${totalPages > 1}" class="d-flex justify-content-between align-items-center mt-4">
-                <div>
-                    <span class="text-muted">
-                        Affichage de <strong th:text="${currentPage * pageSize + 1}"></strong> à 
-                        <strong th:text="${(currentPage + 1) * pageSize > totalItems ? totalItems : (currentPage + 1) * pageSize}"></strong> 
-                        sur <strong th:text="${totalItems}"></strong> cours
-                    </span>
+                
+                <div th:if="${#lists.isEmpty(cours)}" class="text-center py-5 text-muted">
+                    <i class="bi bi-inbox" style="font-size: 4rem;"></i>
+                    <p class="mt-3">Aucun cours enregistré</p>
                 </div>
-                <nav>
-                    <ul class="pagination">
-                        <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
-                            <a class="page-link" 
-                               th:href="@{/cours(page=${currentPage - 1}, size=${pageSize}, filiereId=${selectedFiliereId != null ? selectedFiliereId : 0})}"
-                               th:if="${currentPage > 0}">
-                                <i class="bi bi-chevron-left"></i> Précédent
-                            </a>
-                            <span class="page-link" th:if="${currentPage == 0}">
-                                <i class="bi bi-chevron-left"></i> Précédent
-                            </span>
-                        </li>
-                        <li class="page-item" th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
-                            th:classappend="${i == currentPage} ? 'active'">
-                            <a class="page-link" 
-                               th:href="@{/cours(page=${i}, size=${pageSize}, filiereId=${selectedFiliereId != null ? selectedFiliereId : 0})}"
-                               th:text="${i + 1}"></a>
-                        </li>
-                        <li class="page-item" th:classappend="${currentPage == totalPages - 1} ? 'disabled'">
-                            <a class="page-link" 
-                               th:href="@{/cours(page=${currentPage + 1}, size=${pageSize}, filiereId=${selectedFiliereId != null ? selectedFiliereId : 0})}"
-                               th:if="${currentPage < totalPages - 1}">
-                                Suivant <i class="bi bi-chevron-right"></i>
-                            </a>
-                            <span class="page-link" th:if="${currentPage == totalPages - 1}">
-                                Suivant <i class="bi bi-chevron-right"></i>
-                            </span>
-                        </li>
-                    </ul>
-                </nav>
             </div>
         </div>
     </div>
@@ -296,4 +187,3 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
-

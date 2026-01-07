@@ -3,142 +3,138 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title th:text="${filiere.id != null ? 'Modifier' : 'Ajouter'} + ' une Filière - Gestion Scolaire'">Ajouter une Filière</title>
+    <title th:text="${filiere.id != null ? 'Modifier' : 'Ajouter'} + ' une Filière'">Formulaire Filière</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
     <style>
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
+        
         .navbar {
             background: rgba(255, 255, 255, 0.95) !important;
             backdrop-filter: blur(10px);
-            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
         }
-        .navbar-brand {
-            font-weight: 700;
-            font-size: 1.5rem;
-            color: #4f46e5 !important;
-        }
-        .nav-link {
-            font-weight: 500;
-            color: #4b5563 !important;
-            transition: all 0.3s ease;
-            margin: 0 5px;
-        }
-        .nav-link:hover {
-            color: #4f46e5 !important;
-        }
+        
+        .navbar-brand { font-weight: 800; font-size: 1.4rem; color: #5e35b1 !important; }
+        .nav-link { font-weight: 600; color: #555 !important; margin: 0 10px; }
+        .nav-link:hover { color: #5e35b1 !important; }
+        
         .main-container {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
             margin: 30px auto;
-            padding: 30px;
+            padding: 35px;
+            max-width: 700px;
         }
+        
         .page-header {
-            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            background: linear-gradient(135deg, #5e35b1 0%, #7c4dff 100%);
             color: white;
-            padding: 25px;
-            border-radius: 15px;
+            padding: 25px 30px;
+            border-radius: 20px;
             margin-bottom: 30px;
         }
-        .btn-primary {
-            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-            border: none;
-            padding: 12px 30px;
-            border-radius: 10px;
-            font-weight: 600;
-        }
-        .btn-secondary {
-            background: #6b7280;
-            border: none;
-            padding: 12px 30px;
-            border-radius: 10px;
-            font-weight: 600;
-        }
-        .form-control {
-            border-radius: 10px;
-            border: 2px solid #e5e7eb;
-            padding: 12px;
-        }
-        .form-control:focus {
-            border-color: #4f46e5;
-            box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.25);
-        }
+        
+        .page-header h1 { font-weight: 700; font-size: 1.6rem; margin: 0; }
+        
         .form-label {
             font-weight: 600;
-            color: #374151;
+            color: #333;
+            margin-bottom: 8px;
         }
-        .alert {
-            border-radius: 15px;
+        
+        .form-control {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 14px 18px;
+            font-size: 1rem;
+        }
+        
+        .form-control:focus {
+            border-color: #5e35b1;
+            box-shadow: 0 0 0 4px rgba(94, 53, 177, 0.1);
+        }
+        
+        .form-text { color: #888; font-size: 0.9rem; margin-top: 5px; }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, #5e35b1 0%, #7c4dff 100%);
             border: none;
-            margin-bottom: 20px;
-        }
-        .alert-danger {
-            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            padding: 14px 35px;
+            border-radius: 12px;
+            font-weight: 600;
             color: white;
         }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(94, 53, 177, 0.4);
+            color: white;
+        }
+        
+        .btn-cancel {
+            background: #f5f5f5;
+            border: 2px solid #e0e0e0;
+            padding: 14px 35px;
+            border-radius: 12px;
+            font-weight: 600;
+            color: #666;
+        }
+        
+        .btn-cancel:hover { background: #e0e0e0; color: #333; }
     </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-light">
-        <div class="container-fluid">
-            <a class="navbar-brand" th:href="@{/}">
-                <i class="bi bi-mortarboard-fill"></i> Gestion Scolaire
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" th:href="@{/}"><i class="bi bi-house-door"></i> Accueil</a></li>
-                    <li class="nav-item"><a class="nav-link" th:href="@{/eleves}"><i class="bi bi-people"></i> Élèves</a></li>
-                    <li class="nav-item"><a class="nav-link" th:href="@{/filieres}"><i class="bi bi-book"></i> Filières</a></li>
-                    <li class="nav-item"><a class="nav-link" th:href="@{/cours}"><i class="bi bi-journal-text"></i> Cours</a></li>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/}"><i class="bi bi-mortarboard-fill me-2"></i>Gestion Scolaire</a>
+            <div class="collapse navbar-collapse justify-content-end">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/}"><i class="bi bi-house-door me-1"></i>Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/eleves}"><i class="bi bi-people me-1"></i>Élèves</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/filieres}"><i class="bi bi-book me-1"></i>Filières</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/cours}"><i class="bi bi-journal-text me-1"></i>Cours</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <div class="container-fluid">
+    <div class="container">
         <div class="main-container">
             <div class="page-header">
-                <h1 class="mb-0">
-                    <i class="bi bi-book-plus"></i> 
+                <h1>
+                    <i class="bi bi-book-fill me-2"></i>
                     <span th:text="${filiere.id != null ? 'Modifier une Filière' : 'Ajouter une Filière'}"></span>
                 </h1>
-            </div>
-
-            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
-                <i class="bi bi-exclamation-triangle"></i> <span th:text="${error}"></span>
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
 
             <form th:action="@{/filieres/save}" th:object="${filiere}" method="post">
                 <input type="hidden" th:field="*{id}"/>
                 
-                <div class="mb-3">
+                <div class="mb-4">
                     <label class="form-label">Code *</label>
-                    <input type="text" class="form-control" th:field="*{code}" 
-                           placeholder="Ex: INFO, MAT, PHY" required>
-                    <small class="form-text text-muted">Code unique de la filière (ex: INFO pour Informatique)</small>
+                    <input type="text" class="form-control" th:field="*{code}" placeholder="Ex: INFO, MAT, PHY" required>
+                    <div class="form-text">Code unique de la filière (ex: INFO pour Informatique)</div>
                 </div>
 
-                <div class="mb-3">
+                <div class="mb-4">
                     <label class="form-label">Nom *</label>
-                    <input type="text" class="form-control" th:field="*{nom}" 
-                           placeholder="Ex: Informatique" required>
+                    <input type="text" class="form-control" th:field="*{nom}" placeholder="Ex: Informatique" required>
                 </div>
 
-                <div class="d-flex justify-content-between mt-4">
-                    <a th:href="@{/filieres}" class="btn btn-secondary">
-                        <i class="bi bi-arrow-left"></i> Retour
+                <div class="d-flex justify-content-between mt-5">
+                    <a th:href="@{/filieres}" class="btn btn-cancel">
+                        <i class="bi bi-arrow-left me-2"></i>Retour
                     </a>
-                    <button type="submit" class="btn btn-primary">
-                        <i class="bi bi-check-circle"></i> Enregistrer
+                    <button type="submit" class="btn btn-submit">
+                        <i class="bi bi-check-circle me-2"></i>Enregistrer
                     </button>
                 </div>
             </form>
@@ -148,4 +144,3 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
-

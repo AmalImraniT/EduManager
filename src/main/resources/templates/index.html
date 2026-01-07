@@ -7,246 +7,243 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
     <style>
-        :root {
-            --primary-color: #4f46e5;
-            --secondary-color: #7c3aed;
-            --success-color: #10b981;
-            --danger-color: #ef4444;
-            --warning-color: #f59e0b;
-            --info-color: #3b82f6;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         
         .navbar {
             background: rgba(255, 255, 255, 0.95) !important;
             backdrop-filter: blur(10px);
-            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
         }
         
         .navbar-brand {
-            font-weight: 700;
-            font-size: 1.5rem;
-            color: var(--primary-color) !important;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: #5e35b1 !important;
         }
+        
+        .navbar-brand i { margin-right: 8px; }
         
         .nav-link {
-            font-weight: 500;
-            color: #4b5563 !important;
-            transition: all 0.3s ease;
-            margin: 0 5px;
+            font-weight: 600;
+            color: #555 !important;
+            margin: 0 10px;
+            transition: all 0.3s;
         }
         
-        .nav-link:hover {
-            color: var(--primary-color) !important;
-            transform: translateY(-2px);
-        }
+        .nav-link:hover { color: #5e35b1 !important; }
         
         .main-container {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
             margin: 30px auto;
-            padding: 30px;
-            min-height: calc(100vh - 200px);
+            padding: 35px;
+            max-width: 1400px;
         }
         
-        .page-header {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        .welcome-header {
+            background: linear-gradient(135deg, #5e35b1 0%, #7c4dff 100%);
             color: white;
-            padding: 25px;
-            border-radius: 15px;
+            padding: 30px;
+            border-radius: 20px;
             margin-bottom: 30px;
         }
         
-        .page-header h1 {
-            margin: 0;
+        .welcome-header h1 {
             font-weight: 700;
-            font-size: 2rem;
+            font-size: 1.8rem;
+            margin-bottom: 8px;
         }
         
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            border: none;
-            padding: 10px 25px;
-            border-radius: 10px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-        
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(79, 70, 229, 0.4);
-        }
-        
-        .btn-success {
-            background: linear-gradient(135deg, var(--success-color) 0%, #059669 100%);
-            border: none;
-            padding: 10px 25px;
-            border-radius: 10px;
-            font-weight: 600;
-        }
-        
-        .card {
-            border: none;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-            transition: all 0.3s ease;
-            margin-bottom: 20px;
-        }
-        
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-        }
-        
-        .card-header {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            color: white;
-            border-radius: 15px 15px 0 0 !important;
-            padding: 15px 20px;
-            font-weight: 600;
+        .welcome-header p {
+            opacity: 0.9;
+            margin: 0;
         }
         
         .stats-card {
-            color: white;
-            padding: 25px;
-            border-radius: 15px;
+            padding: 30px 20px;
+            border-radius: 20px;
             text-align: center;
-            margin-bottom: 20px;
+            color: white;
+            transition: transform 0.3s, box-shadow 0.3s;
         }
         
-        .stats-card h3 {
-            font-size: 2.5rem;
+        .stats-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .stats-card.eleves { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .stats-card.filieres { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .stats-card.cours { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        
+        .stats-card i { font-size: 2.5rem; margin-bottom: 15px; opacity: 0.9; }
+        .stats-card h2 { font-size: 3rem; font-weight: 800; margin: 0; }
+        .stats-card p { margin: 10px 0 0 0; font-weight: 500; opacity: 0.9; }
+        
+        .section-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+        }
+        
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .section-card .card-header {
+            background: linear-gradient(135deg, #5e35b1 0%, #7c4dff 100%);
+            color: white;
+            padding: 18px 25px;
             font-weight: 700;
-            margin: 0;
+            font-size: 1.1rem;
+            border: none;
         }
         
-        .stats-card p {
-            margin: 10px 0 0 0;
-            opacity: 0.9;
+        .section-card .card-body { padding: 25px; }
+        .section-card p { color: #666; margin-bottom: 20px; }
+        
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #5e35b1 0%, #7c4dff 100%);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-weight: 600;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(94, 53, 177, 0.4);
+            color: white;
+        }
+        
+        .btn-success-custom {
+            background: linear-gradient(135deg, #00c853 0%, #69f0ae 100%);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-weight: 600;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .btn-success-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 200, 83, 0.4);
+            color: white;
         }
     </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-light">
-        <div class="container-fluid">
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
             <a class="navbar-brand" th:href="@{/}">
-                <i class="bi bi-mortarboard-fill"></i> Gestion Scolaire
+                <i class="bi bi-mortarboard-fill"></i>Gestion Scolaire
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" th:href="@{/}">
-                            <i class="bi bi-house-door"></i> Accueil
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" th:href="@{/eleves}">
-                            <i class="bi bi-people"></i> Élèves
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" th:href="@{/filieres}">
-                            <i class="bi bi-book"></i> Filières
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" th:href="@{/cours}">
-                            <i class="bi bi-journal-text"></i> Cours
-                        </a>
-                    </li>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/}"><i class="bi bi-house-door me-1"></i>Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/eleves}"><i class="bi bi-people me-1"></i>Élèves</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/filieres}"><i class="bi bi-book me-1"></i>Filières</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/cours}"><i class="bi bi-journal-text me-1"></i>Cours</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <div class="container-fluid">
+    <div class="container">
         <div class="main-container">
-            <div class="page-header">
-                <h1><i class="bi bi-mortarboard-fill"></i> Bienvenue dans le Système de Gestion Scolaire</h1>
-                <p class="mb-0 mt-2">Gérez efficacement vos élèves, filières et cours</p>
+            <div class="welcome-header">
+                <h1><i class="bi bi-mortarboard-fill me-2"></i>Bienvenue dans le Système de Gestion Scolaire</h1>
+                <p>Gérez efficacement vos élèves, filières et cours</p>
             </div>
 
-            <div class="row">
+            <div class="row g-4 mb-4">
                 <div class="col-md-4">
-                    <div class="stats-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                        <i class="bi bi-people" style="font-size: 3rem; margin-bottom: 15px;"></i>
-                        <h3 th:text="${elevesCount != null ? elevesCount : '0'}">0</h3>
+                    <div class="stats-card eleves">
+                        <i class="bi bi-people-fill"></i>
+                        <h2 th:text="${elevesCount}">0</h2>
                         <p>Élèves inscrits</p>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="stats-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
-                        <i class="bi bi-book" style="font-size: 3rem; margin-bottom: 15px;"></i>
-                        <h3 th:text="${filieresCount != null ? filieresCount : '0'}">0</h3>
+                    <div class="stats-card filieres">
+                        <i class="bi bi-book-fill"></i>
+                        <h2 th:text="${filieresCount}">0</h2>
                         <p>Filières disponibles</p>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="stats-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
-                        <i class="bi bi-journal-text" style="font-size: 3rem; margin-bottom: 15px;"></i>
-                        <h3 th:text="${coursCount != null ? coursCount : '0'}">0</h3>
+                    <div class="stats-card cours">
+                        <i class="bi bi-journal-bookmark-fill"></i>
+                        <h2 th:text="${coursCount}">0</h2>
                         <p>Cours proposés</p>
                     </div>
                 </div>
             </div>
 
-            <div class="row mt-4">
+            <div class="row g-4">
                 <div class="col-md-6">
-                    <div class="card">
+                    <div class="section-card">
                         <div class="card-header">
-                            <i class="bi bi-people"></i> Gestion des Élèves
+                            <i class="bi bi-people me-2"></i>Gestion des Élèves
                         </div>
                         <div class="card-body">
                             <p>Gérez les informations des élèves, leurs inscriptions aux filières et aux cours.</p>
-                            <a th:href="@{/eleves}" class="btn btn-primary">
-                                <i class="bi bi-arrow-right"></i> Voir les élèves
+                            <a th:href="@{/eleves}" class="btn btn-primary-custom me-2">
+                                <i class="bi bi-arrow-right me-1"></i>Voir les élèves
                             </a>
-                            <a th:href="@{/eleves/add}" class="btn btn-success ms-2">
-                                <i class="bi bi-plus-circle"></i> Ajouter un élève
+                            <a th:href="@{/eleves/add}" class="btn btn-success-custom">
+                                <i class="bi bi-plus-circle me-1"></i>Ajouter un élève
                             </a>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <div class="card">
+                    <div class="section-card">
                         <div class="card-header">
-                            <i class="bi bi-book"></i> Gestion des Filières
+                            <i class="bi bi-book me-2"></i>Gestion des Filières
                         </div>
                         <div class="card-body">
                             <p>Créez et gérez les différentes filières de formation disponibles.</p>
-                            <a th:href="@{/filieres}" class="btn btn-primary">
-                                <i class="bi bi-arrow-right"></i> Voir les filières
+                            <a th:href="@{/filieres}" class="btn btn-primary-custom me-2">
+                                <i class="bi bi-arrow-right me-1"></i>Voir les filières
                             </a>
-                            <a th:href="@{/filieres/add}" class="btn btn-success ms-2">
-                                <i class="bi bi-plus-circle"></i> Ajouter une filière
+                            <a th:href="@{/filieres/add}" class="btn btn-success-custom">
+                                <i class="bi bi-plus-circle me-1"></i>Ajouter une filière
                             </a>
                         </div>
                     </div>
                 </div>
-            </div>
-
-            <div class="row mt-4">
-                <div class="col-md-12">
-                    <div class="card">
+                <div class="col-12">
+                    <div class="section-card">
                         <div class="card-header">
-                            <i class="bi bi-journal-text"></i> Gestion des Cours
+                            <i class="bi bi-journal-text me-2"></i>Gestion des Cours
                         </div>
                         <div class="card-body">
                             <p>Créez et gérez les cours, et associez-les aux filières appropriées.</p>
-                            <a th:href="@{/cours}" class="btn btn-primary">
-                                <i class="bi bi-arrow-right"></i> Voir les cours
+                            <a th:href="@{/cours}" class="btn btn-primary-custom me-2">
+                                <i class="bi bi-arrow-right me-1"></i>Voir les cours
                             </a>
-                            <a th:href="@{/cours/add}" class="btn btn-success ms-2">
-                                <i class="bi bi-plus-circle"></i> Ajouter un cours
+                            <a th:href="@{/cours/add}" class="btn btn-success-custom">
+                                <i class="bi bi-plus-circle me-1"></i>Ajouter un cours
                             </a>
                         </div>
                     </div>

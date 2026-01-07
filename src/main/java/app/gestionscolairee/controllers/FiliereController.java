@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
 
 @Controller
 @RequestMapping("/filieres")
@@ -16,9 +16,11 @@ public class FiliereController {
 
     private final FiliereService filiereService;
 
+
     public FiliereController(FiliereService filiereService) {
         this.filiereService = filiereService;
     }
+
 
     @GetMapping
     public String list(Model model) {
@@ -29,27 +31,21 @@ public class FiliereController {
 
     @GetMapping("/add")
     public String addForm(Model model) {
-        if (!model.containsAttribute("filiere")) {
-            model.addAttribute("filiere", new Filiere());
-        }
+        // Nouvel objet vide pour le formulaire
+        model.addAttribute("filiere", new Filiere());
         return "filieres/form";
     }
 
+
     @GetMapping("/edit/{id}")
     public String editForm(@PathVariable Long id, Model model) {
-        if (!model.containsAttribute("filiere")) {
-            model.addAttribute("filiere", filiereService.findById(id));
-        }
+        model.addAttribute("filiere", filiereService.findById(id));
         return "filieres/form";
     }
 
     @PostMapping("/save")
-    public String save(Filiere filiere, RedirectAttributes redirectAttributes) {
+    public String save(Filiere filiere) {
         filiereService.save(filiere);
-        redirectAttributes.addFlashAttribute("success", 
-                filiere.getId() == null ? 
-                        "Filière ajoutée avec succès !" : 
-                        "Filière modifiée avec succès !");
         return "redirect:/filieres";
     }
 
@@ -60,9 +56,8 @@ public class FiliereController {
     }
 
     @GetMapping("/delete/{id}")
-    public String delete(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+    public String delete(@PathVariable Long id) {
         filiereService.deleteById(id);
-        redirectAttributes.addFlashAttribute("success", "Filière supprimée avec succès !");
         return "redirect:/filieres";
     }
 }

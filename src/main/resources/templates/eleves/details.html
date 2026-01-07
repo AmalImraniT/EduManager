@@ -3,212 +3,230 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Détails de l'Élève - Gestion Scolaire</title>
+    <title>Détails de l'Élève</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
     <style>
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
+        
         .navbar {
             background: rgba(255, 255, 255, 0.95) !important;
             backdrop-filter: blur(10px);
-            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
         }
-        .navbar-brand {
-            font-weight: 700;
-            font-size: 1.5rem;
-            color: #4f46e5 !important;
-        }
-        .nav-link {
-            font-weight: 500;
-            color: #4b5563 !important;
-            transition: all 0.3s ease;
-            margin: 0 5px;
-        }
-        .nav-link:hover {
-            color: #4f46e5 !important;
-        }
+        
+        .navbar-brand { font-weight: 800; font-size: 1.4rem; color: #5e35b1 !important; }
+        .nav-link { font-weight: 600; color: #555 !important; margin: 0 10px; }
+        .nav-link:hover { color: #5e35b1 !important; }
+        
         .main-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            margin: 30px auto;
+            padding: 35px;
+            max-width: 1000px;
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, #5e35b1 0%, #7c4dff 100%);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .page-header h1 { font-weight: 700; font-size: 1.6rem; margin: 0; }
+        
+        .info-card {
             background: white;
             border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-            margin: 30px auto;
-            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin-bottom: 25px;
         }
-        .page-header {
-            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        
+        .info-card .card-header {
+            background: linear-gradient(135deg, #5e35b1 0%, #7c4dff 100%);
             color: white;
-            padding: 25px;
-            border-radius: 15px;
-            margin-bottom: 30px;
+            padding: 18px 25px;
+            font-weight: 700;
+            font-size: 1.1rem;
         }
-        .card {
-            border: none;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-            margin-bottom: 20px;
-        }
-        .card-header {
-            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-            color: white;
-            border-radius: 15px 15px 0 0 !important;
-            padding: 15px 20px;
-            font-weight: 600;
-        }
+        
+        .info-card .card-body { padding: 25px; }
+        
         .info-item {
-            padding: 15px;
-            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
         }
-        .info-item:last-child {
-            border-bottom: none;
-        }
+        
+        .info-item:last-child { border-bottom: none; }
+        
         .info-label {
             font-weight: 600;
-            color: #6b7280;
-            margin-bottom: 5px;
+            color: #666;
+            width: 180px;
+            flex-shrink: 0;
         }
-        .info-value {
-            font-size: 1.1rem;
-            color: #111827;
+        
+        .info-value { color: #333; font-weight: 500; }
+        
+        .badge-filiere {
+            background: linear-gradient(135deg, #5e35b1 0%, #7c4dff 100%);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: 500;
         }
-        .badge {
-            padding: 8px 15px;
+        
+        .badge-dossier {
+            background: linear-gradient(135deg, #00c853 0%, #69f0ae 100%);
+            padding: 8px 18px;
             border-radius: 20px;
             font-weight: 600;
         }
+        
+        .cours-badge {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: 8px 15px;
+            border-radius: 12px;
+            margin: 5px;
+            display: inline-block;
+            font-weight: 500;
+            color: white;
+        }
+        
+        .btn-edit {
+            background: linear-gradient(135deg, #ff9800 0%, #ffb74d 100%);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .btn-back {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        
+        .btn-back:hover { background: white; color: #5e35b1; }
     </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-light">
-        <div class="container-fluid">
-            <a class="navbar-brand" th:href="@{/}">
-                <i class="bi bi-mortarboard-fill"></i> Gestion Scolaire
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" th:href="@{/}"><i class="bi bi-house-door"></i> Accueil</a></li>
-                    <li class="nav-item"><a class="nav-link" th:href="@{/eleves}"><i class="bi bi-people"></i> Élèves</a></li>
-                    <li class="nav-item"><a class="nav-link" th:href="@{/filieres}"><i class="bi bi-book"></i> Filières</a></li>
-                    <li class="nav-item"><a class="nav-link" th:href="@{/cours}"><i class="bi bi-journal-text"></i> Cours</a></li>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/}"><i class="bi bi-mortarboard-fill me-2"></i>Gestion Scolaire</a>
+            <div class="collapse navbar-collapse justify-content-end">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/}"><i class="bi bi-house-door me-1"></i>Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/eleves}"><i class="bi bi-people me-1"></i>Élèves</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/filieres}"><i class="bi bi-book me-1"></i>Filières</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/cours}"><i class="bi bi-journal-text me-1"></i>Cours</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <div class="container-fluid">
+    <div class="container">
         <div class="main-container">
-            <div class="page-header d-flex justify-content-between align-items-center">
+            <div class="page-header">
                 <div>
-                    <h1 class="mb-0">
-                        <i class="bi bi-person-circle"></i> 
-                        <span th:text="${eleve.prenom + ' ' + eleve.nom}"></span>
-                    </h1>
+                    <h1><i class="bi bi-person-circle me-2"></i><span th:text="${eleve.prenom + ' ' + eleve.nom}"></span></h1>
                 </div>
                 <div>
-                    <a th:href="@{/eleves/edit/{id}(id=${eleve.id})}" class="btn btn-light me-2">
-                        <i class="bi bi-pencil"></i> Modifier
+                    <a th:href="@{/eleves/edit/{id}(id=${eleve.id})}" class="btn btn-edit me-2">
+                        <i class="bi bi-pencil me-1"></i>Modifier
                     </a>
-                    <a th:href="@{/eleves}" class="btn btn-light">
-                        <i class="bi bi-arrow-left"></i> Retour
+                    <a th:href="@{/eleves}" class="btn btn-back">
+                        <i class="bi bi-arrow-left me-1"></i>Retour
                     </a>
                 </div>
             </div>
 
             <div class="row">
                 <div class="col-md-6">
-                    <div class="card">
+                    <div class="info-card">
                         <div class="card-header">
-                            <i class="bi bi-info-circle"></i> Informations Personnelles
+                            <i class="bi bi-person me-2"></i>Informations Personnelles
                         </div>
-                        <div class="card-body p-0">
+                        <div class="card-body">
                             <div class="info-item">
-                                <div class="info-label">ID</div>
-                                <div class="info-value" th:text="${eleve.id}"></div>
+                                <span class="info-label">ID</span>
+                                <span class="info-value" th:text="${eleve.id}"></span>
                             </div>
                             <div class="info-item">
-                                <div class="info-label">Nom</div>
-                                <div class="info-value" th:text="${eleve.nom}"></div>
+                                <span class="info-label">Nom</span>
+                                <span class="info-value" th:text="${eleve.nom}"></span>
                             </div>
                             <div class="info-item">
-                                <div class="info-label">Prénom</div>
-                                <div class="info-value" th:text="${eleve.prenom}"></div>
+                                <span class="info-label">Prénom</span>
+                                <span class="info-value" th:text="${eleve.prenom}"></span>
                             </div>
                             <div class="info-item">
-                                <div class="info-label">Filière</div>
-                                <div class="info-value">
-                                    <span th:if="${eleve.filiere != null}" 
-                                          class="badge bg-primary" 
-                                          th:text="${eleve.filiere.code + ' - ' + eleve.filiere.nom}"></span>
-                                    <span th:if="${eleve.filiere == null}" 
-                                          class="badge bg-secondary">Aucune filière assignée</span>
-                                </div>
+                                <span class="info-label">Filière</span>
+                                <span class="info-value">
+                                    <span th:if="${eleve.filiere != null}" class="badge badge-filiere" th:text="${eleve.filiere.nom}"></span>
+                                    <span th:if="${eleve.filiere == null}" class="text-muted">Non assignée</span>
+                                </span>
                             </div>
                         </div>
                     </div>
                 </div>
-
+                
                 <div class="col-md-6">
-                    <div class="card">
+                    <div class="info-card">
                         <div class="card-header">
-                            <i class="bi bi-file-earmark-text"></i> Dossier Administratif
+                            <i class="bi bi-file-earmark-text me-2"></i>Dossier Administratif
                         </div>
-                        <div class="card-body p-0">
+                        <div class="card-body">
                             <div th:if="${eleve.dossier != null}">
                                 <div class="info-item">
-                                    <div class="info-label">Numéro d'inscription</div>
-                                    <div class="info-value">
-                                        <span class="badge bg-success" th:text="${eleve.dossier.numeroInscription}"></span>
-                                    </div>
+                                    <span class="info-label">N° Inscription</span>
+                                    <span class="info-value">
+                                        <span class="badge badge-dossier" th:text="${eleve.dossier.numeroInscription}"></span>
+                                    </span>
                                 </div>
                                 <div class="info-item">
-                                    <div class="info-label">Date de création</div>
-                                    <div class="info-value" th:text="${#temporals.format(eleve.dossier.dateCreation, 'dd/MM/yyyy')}"></div>
+                                    <span class="info-label">Date création</span>
+                                    <span class="info-value" th:text="${eleve.dossier.dateCreation}"></span>
                                 </div>
                             </div>
-                            <div th:if="${eleve.dossier == null}" class="p-3 text-center text-muted">
-                                <i class="bi bi-exclamation-triangle" style="font-size: 2rem;"></i>
-                                <p class="mt-2">Aucun dossier administratif</p>
+                            <div th:if="${eleve.dossier == null}" class="text-center text-muted py-4">
+                                <i class="bi bi-exclamation-circle" style="font-size: 2rem;"></i>
+                                <p class="mt-2">Aucun dossier</p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="row mt-4">
-                <div class="col-md-12">
-                    <div class="card">
-                        <div class="card-header">
-                            <i class="bi bi-journal-text"></i> Cours Suivis
-                            <span class="badge bg-light text-dark ms-2" 
-                                  th:text="${eleve.cours != null ? eleve.cours.size() : 0} + ' cours'"></span>
-                        </div>
-                        <div class="card-body">
-                            <div th:if="${eleve.cours != null && !eleve.cours.isEmpty()}">
-                                <div class="row">
-                                    <div th:each="cours : ${eleve.cours}" class="col-md-6 mb-3">
-                                        <div class="border rounded p-3">
-                                            <h6 class="mb-1">
-                                                <span class="badge bg-primary" th:text="${cours.code}"></span>
-                                                <span th:text="${cours.intitule}"></span>
-                                            </h6>
-                                            <small class="text-muted" th:if="${cours.filiere != null}">
-                                                Filière: <span th:text="${cours.filiere.nom}"></span>
-                                            </small>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div th:if="${eleve.cours == null || eleve.cours.isEmpty()}" class="text-center text-muted">
-                                <i class="bi bi-inbox" style="font-size: 3rem;"></i>
-                                <p class="mt-2">Aucun cours assigné</p>
-                            </div>
-                        </div>
+            <div class="info-card">
+                <div class="card-header">
+                    <i class="bi bi-journal-text me-2"></i>Cours Suivis
+                    <span class="badge bg-light text-dark ms-2" th:text="${eleve.cours != null ? eleve.cours.size() : 0} + ' cours'"></span>
+                </div>
+                <div class="card-body">
+                    <div th:if="${eleve.cours != null && !eleve.cours.isEmpty()}">
+                        <span th:each="c : ${eleve.cours}" class="cours-badge" th:text="${c.code + ' - ' + c.intitule}"></span>
+                    </div>
+                    <div th:if="${eleve.cours == null || eleve.cours.isEmpty()}" class="text-center text-muted py-4">
+                        <i class="bi bi-inbox" style="font-size: 2rem;"></i>
+                        <p class="mt-2">Aucun cours assigné</p>
                     </div>
                 </div>
             </div>
@@ -218,4 +236,3 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
-
